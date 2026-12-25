@@ -1,0 +1,19 @@
+# Environments & Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+
+# Large datasets, outputs & local model binaries
+data/raw/
+outputs/
+models/*.pkl
+models/*.joblib
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

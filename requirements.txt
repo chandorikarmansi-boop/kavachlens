@@ -1,0 +1,22 @@
+numpy
+pandas
+pillow
+opencv-python-headless
+scikit-learn
+xgboost
+joblib
+tldextract
+ucimlrepo
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+streamlit
+python-dotenv
+pytest
+
+# Phase 3 dependencies (uncomment when needed)
+# easyocr
+# pytesseract
+# matplotlib
+# seaborn

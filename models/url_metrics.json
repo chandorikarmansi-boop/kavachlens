@@ -1,0 +1,136 @@
+{
+  "generated_at_utc": "2026-12-25T17:21:21.511891+00:00",
+  "dataset": {
+    "name": "UCI PhiUSIIL Phishing URL Dataset",
+    "ucimlrepo_id": 967,
+    "cache_path": "data/raw/phiusiil/phiusiil_urls.csv",
+    "label_coding": "UCI label=1 (legitimate) -> is_phishing=0; UCI label=0 (phishing) -> is_phishing=1",
+    "features_used": "URL-string-only lexical features (no HTML or similarity columns)",
+    "dataset_bias_notes": "UCI PhiUSIIL legitimate-URL shortcut: 100% of legitimate (label=1 / is_phishing=0) rows have has_path=0, has_query=0, and has_www=1 (bare '://www.' homepages), while phishing rows include paths (27.19%), queries (6.02%), and non-'www.' hosts (58.63%). Consequently, real safe URLs containing paths/queries or lacking a 'www.' prefix (e.g., https://www.google.com/search?q=python or https://github.com/features) can trigger false positives despite high in-dataset F1 on both stratified and domain-grouped splits.",
+    "raw_counts": {
+      "total": 235795,
+      "legitimate_label_1": 134850,
+      "phishing_label_0": 100945,
+      "is_phishing_1": 100945,
+      "is_phishing_0": 134850
+    },
+    "deduplicated_counts": {
+      "total": 234690,
+      "removed_duplicates": 1105,
+      "is_phishing_0_legitimate": 134849,
+      "is_phishing_1_phishing": 99841
+    }
+  },
+  "splits": {
+    "stratified": {
+      "train_size": 187752,
+      "test_size": 46938,
+      "unique_train_domains": 141436,
+      "unique_test_domains": 36826,
+      "overlapping_test_domains": 2753,
+      "overlapping_test_domain_ratio": 0.0748
+    },
+    "domain_grouped": {
+      "train_size": 192909,
+      "test_size": 41781,
+      "overlapping_domains": 0
+    }
+  },
+  "feature_columns": [
+    "url_length",
+    "hostname_length",
+    "domain_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "subdomain_count",
+    "path_depth",
+    "dot_count",
+    "hyphen_count",
+    "underscore_count",
+    "slash_count",
+    "question_count",
+    "equal_count",
+    "ampersand_count",
+    "percent_count",
+    "digit_count",
+    "special_char_count",
+    "digit_ratio",
+    "hostname_digit_ratio",
+    "uppercase_ratio",
+    "is_ip_host",
+    "is_https",
+    "has_at_symbol",
+    "has_double_slash_in_path",
+    "has_port",
+    "is_shortener",
+    "suspicious_keyword_count",
+    "url_entropy",
+    "domain_entropy",
+    "longest_token_length",
+    "has_punycode",
+    "has_suspicious_tld"
+  ],
+  "selected_model": "xgboost",
+  "evaluation_positive_class": "is_phishing=1",
+  "stratified_metrics": {
+    "logistic_regression": {
+      "precision": 0.9988,
+      "recall": 0.9904,
+      "f1": 0.9946,
+      "roc_auc": 0.9976,
+      "pr_auc": 0.9983,
+      "confusion_matrix": {
+        "tn": 26946,
+        "fp": 24,
+        "fn": 191,
+        "tp": 19777
+      },
+      "threshold": 0.5
+    },
+    "xgboost": {
+      "precision": 0.9993,
+      "recall": 0.994,
+      "f1": 0.9967,
+      "roc_auc": 0.9985,
+      "pr_auc": 0.9988,
+      "confusion_matrix": {
+        "tn": 26956,
+        "fp": 14,
+        "fn": 119,
+        "tp": 19849
+      },
+      "threshold": 0.5
+    }
+  },
+  "domain_grouped_metrics": {
+    "logistic_regression": {
+      "precision": 0.9983,
+      "recall": 0.9884,
+      "f1": 0.9933,
+      "roc_auc": 0.997,
+      "pr_auc": 0.9975,
+      "confusion_matrix": {
+        "tn": 26921,
+        "fp": 25,
+        "fn": 172,
+        "tp": 14663
+      },
+      "threshold": 0.5
+    },
+    "xgboost": {
+      "precision": 0.9989,
+      "recall": 0.9927,
+      "f1": 0.9958,
+      "roc_auc": 0.9981,
+      "pr_auc": 0.9983,
+      "confusion_matrix": {
+        "tn": 26930,
+        "fp": 16,
+        "fn": 109,
+        "tp": 14726
+      },
+      "threshold": 0.5
+    }
+  }
+}

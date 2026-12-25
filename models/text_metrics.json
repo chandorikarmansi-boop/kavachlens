@@ -1,0 +1,187 @@
+{
+  "generated_at_utc": "2026-12-25T17:40:47.898437+00:00",
+  "dataset": {
+    "name": "UCI SMS Spam Collection",
+    "ucimlrepo_id": 228,
+    "license": "CC BY 4.0",
+    "load_source": "uci_archive_zip",
+    "cache_path": "data/raw/sms_spam/sms_spam.csv",
+    "label_coding": "ham -> is_spam=0; spam -> is_spam=1",
+    "raw_counts": {
+      "total": 5574,
+      "ham_0": 4827,
+      "spam_1": 747
+    },
+    "deduplicated_counts": {
+      "total": 5159,
+      "removed_duplicates": 415,
+      "ham_0": 4517,
+      "spam_1": 642
+    }
+  },
+  "dataset_notes": "The UCI SMS Spam Collection consists of 2012-era English/UK SMS messages (CC BY 4.0) and does NOT represent modern Indian WhatsApp, UPI, Hinglish, or Marathi scam patterns. To report out-of-domain generalization honestly, the selected model is also stress-tested on data/processed/custom_india_scam_eval.csv (20 synthetic, non-personal evaluation-only examples; never used in training).",
+  "split": {
+    "strategy": "stratified 80/20 after normalized message deduplication",
+    "random_state": 42,
+    "train_size": 4127,
+    "test_size": 1032
+  },
+  "selected_model": "logistic_regression",
+  "evaluation_positive_class": "is_spam=1",
+  "uci_test_metrics": {
+    "logistic_regression": {
+      "precision": 0.916,
+      "recall": 0.9375,
+      "f1": 0.9266,
+      "confusion_matrix": {
+        "tn": 893,
+        "fp": 11,
+        "fn": 8,
+        "tp": 120
+      },
+      "roc_auc": 0.9963,
+      "pr_auc": 0.9797
+    },
+    "multinomial_nb": {
+      "precision": 1.0,
+      "recall": 0.5234,
+      "f1": 0.6872,
+      "confusion_matrix": {
+        "tn": 904,
+        "fp": 0,
+        "fn": 61,
+        "tp": 67
+      },
+      "roc_auc": 0.9646,
+      "pr_auc": 0.9222
+    }
+  },
+  "custom_india_eval": {
+    "eval_path": "data/processed/custom_india_scam_eval.csv",
+    "eval_caveat": "This 20-message dataset is synthetic, evaluation-only data designed around common Indian scam patterns, so the 1.0 ml_plus_rules score is NOT real-world accuracy. On the tiny 6-row Hinglish and Marathi slices, ml_only drops sharply at the 0.5 threshold (Hinglish recall 0.25, Marathi recall 0.0) even though roc_auc is 1.0 because scam probabilities ranked above safe messages while staying below 0.5.",
+    "total_examples": 20,
+    "scam_examples": 12,
+    "safe_examples": 8,
+    "ml_only": {
+      "precision": 0.7143,
+      "recall": 0.4167,
+      "f1": 0.5263,
+      "confusion_matrix": {
+        "tn": 6,
+        "fp": 2,
+        "fn": 7,
+        "tp": 5
+      },
+      "roc_auc": 0.7396,
+      "pr_auc": 0.7033
+    },
+    "ml_plus_rules": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "confusion_matrix": {
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "tp": 12
+      },
+      "roc_auc": 1.0,
+      "pr_auc": 1.0
+    },
+    "by_language": {
+      "english": {
+        "count": 8,
+        "scam_count": 4,
+        "safe_count": 4,
+        "ml_only": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "confusion_matrix": {
+            "tn": 2,
+            "fp": 2,
+            "fn": 0,
+            "tp": 4
+          },
+          "roc_auc": 0.5,
+          "pr_auc": 0.525
+        },
+        "ml_plus_rules": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "confusion_matrix": {
+            "tn": 4,
+            "fp": 0,
+            "fn": 0,
+            "tp": 4
+          },
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      "hinglish": {
+        "count": 6,
+        "scam_count": 4,
+        "safe_count": 2,
+        "ml_only": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "confusion_matrix": {
+            "tn": 2,
+            "fp": 0,
+            "fn": 3,
+            "tp": 1
+          },
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        "ml_plus_rules": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "confusion_matrix": {
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "tp": 4
+          },
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        }
+      },
+      "marathi": {
+        "count": 6,
+        "scam_count": 4,
+        "safe_count": 2,
+        "ml_only": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "confusion_matrix": {
+            "tn": 2,
+            "fp": 0,
+            "fn": 4,
+            "tp": 0
+          },
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        },
+        "ml_plus_rules": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "confusion_matrix": {
+            "tn": 2,
+            "fp": 0,
+            "fn": 0,
+            "tp": 4
+          },
+          "roc_auc": 1.0,
+          "pr_auc": 1.0
+        }
+      }
+    }
+  }
+}

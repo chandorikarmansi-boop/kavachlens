@@ -1,0 +1,21 @@
+text,is_scam,language,category
+"URGENT: Your bank account will be blocked today. Update your KYC immediately at http://example-kyc-update.xyz/verify or share OTP.",1,english,fake_kyc
+"Dear customer, your electricity power will be disconnected tonight at 9:30 PM due to unpaid bill. Call officer immediately.",1,english,electricity_bill_cut
+"Your parcel is held at customs by FedEx courier. Pay clearance fee now via http://bit.ly/demo-parcel-hold to release.",1,english,courier_hold
+"Refund of Rs 2500 approved. Scan this QR code and enter your UPI PIN to receive money into your account right now.",1,english,upi_qr_refund
+"Sir aapka KYC pending hai, turant link par click karke update karo warna khata band ho jayega: http://example-bank.top/kyc",1,hinglish,fake_kyc
+"Badhai ho! Aapne lucky draw mein Rs 50,000 ka inaam jeeta hai. Cashback claim karne ke liye bit.ly/demo-prize open karo.",1,hinglish,lottery_cashback
+"Bhaiya refund bhej raha hoon, paise lene ke liye ye QR code scan karo aur apna UPI PIN daalo jaldi.",1,hinglish,upi_qr_refund
+"Aakhri chetavni: Bijli bill update nahi hua to aaj hi bijli cut ho jayegi. Turant OTP batao verification ke liye.",1,hinglish,electricity_bill_cut
+"Taatkal: Tumche bank khate aajach band hoil. KYC purna kara nahitar SIM band hoil, link var click kara http://example-demo.xyz/mr",1,marathi,fake_kyc
+"MSEDCL mahavitaran notice: Vij bill bharle nahi tar aaj ratri veej kapli jail. Lavkar kara ani OTP pathva.",1,marathi,electricity_bill_cut
+"Paise milnyasathi ha QR code scan kara ani refund sathi tumcha UPI PIN taka.",1,marathi,upi_qr_refund
+"TRAI notice: Tumche SIM card 2 tasat block hoil. Verification sathi officer la OTP sanga.",1,marathi,trai_sim_block
+"Hey, are we still meeting at the college library at 4 PM to finish our project slides?",0,english,college_chat
+"Mom asked if you want paneer or dal tonight for dinner. Let me know before 7 PM.",0,english,family_chat
+"RBI safety tip: Your bank will never ask for your OTP, CVV, or UPI PIN over call, SMS, or email. Never share them with anyone.",0,english,safe_otp_alert
+"Fraud alert: Never enter your UPI PIN or scan a QR code to receive money. Stay alert and report suspicious calls.",0,english,safe_otp_alert
+"Yaar kal ke assignment ka PDF bhej dena, mera laptop charge nahi tha aaj.",0,hinglish,college_chat
+"Safety tip: Bank kabhi aapka OTP ya PIN nahi mangta, kisi ko mat batao aur share mat karo.",0,hinglish,safe_otp_alert
+"Aai, mi 6 vajta ghari yetoy. Bhaji gheun yeu ka market madhun?",0,marathi,family_chat
+"Udya sakali 10 vajta lecture aahe, notes group var share kelya aahet.",0,marathi,college_chat

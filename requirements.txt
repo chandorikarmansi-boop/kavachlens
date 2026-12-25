@@ -14,6 +14,7 @@ pydantic
 streamlit
 python-dotenv
 pytest
+httpx
 
 # Phase 3 dependencies (uncomment when needed)
 # easyocr
